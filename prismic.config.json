@@ -1,0 +1,9 @@
+{
+  "repositoryName": "dusenge-enzo",
+  "routes": [
+    {
+      "type": "blog_post",
+      "path": "/blog-post/:uid"
+    }
+  ]
+}
