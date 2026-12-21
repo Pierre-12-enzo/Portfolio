@@ -4,6 +4,10 @@
     {
       "type": "blog_post",
       "path": "/blog-post/:uid"
+    },
+    {
+      "type": "home_page",
+      "path": "/home-page"
     }
   ]
 }

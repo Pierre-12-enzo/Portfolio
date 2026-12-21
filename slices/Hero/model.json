@@ -1,0 +1,39 @@
+{
+  "description": "Hero",
+  "id": "hero",
+  "name": "Hero",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "...",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "first_name": {
+          "config": {
+            "label": "First Name",
+            "placeholder": ""
+          },
+          "type": "Text"
+        },
+        "last_name": {
+          "config": {
+            "label": "Last Name",
+            "placeholder": ""
+          },
+          "type": "Text"
+        },
+        "tag_line": {
+          "config": {
+            "label": "Tag Line",
+            "placeholder": ""
+          },
+          "type": "Text"
+        }
+      },
+      "version": "initial"
+    }
+  ]
+}
