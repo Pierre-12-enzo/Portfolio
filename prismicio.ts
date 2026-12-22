@@ -1,6 +1,6 @@
 import {
-	createClient as baseCreateClient,
-	type ClientConfig,
+    createClient as baseCreateClient,
+    type ClientConfig,
 } from "@prismicio/client";
 import prismicConfig from "./prismic.config.json";
 
@@ -8,7 +8,7 @@ import prismicConfig from "./prismic.config.json";
  * The project's Prismic repository name.
  */
 export const repositoryName =
-	process.env.NEXT_PUBLIC_PRISMIC_ENVIRONMENT || prismicConfig.repositoryName;
+    process.env.NEXT_PUBLIC_PRISMIC_ENVIRONMENT || prismicConfig.repositoryName;
 
 /**
  * Creates a Prismic client for the project's repository. The client is used to
@@ -17,8 +17,8 @@ export const repositoryName =
  * @param config - Configuration for the Prismic client.
  */
 export const createClient = (config: ClientConfig = {}) => {
-	return baseCreateClient(repositoryName, {
-		routes: prismicConfig.routes,
-		...config,
-	});
+    return baseCreateClient(repositoryName, {
+        routes: prismicConfig.routes,
+        ...config,
+    });
 };
