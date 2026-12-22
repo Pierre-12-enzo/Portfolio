@@ -1,0 +1,122 @@
+{
+  "format": "custom",
+  "id": "settings",
+  "json": {
+    "Main": {
+      "name": {
+        "config": {
+          "label": "Name",
+          "placeholder": ""
+        },
+        "type": "Text"
+      },
+      "nav_item": {
+        "config": {
+          "fields": {
+            "link": {
+              "config": {
+                "allowTargetBlank": true,
+                "allowText": true,
+                "label": "Link",
+                "placeholder": "",
+                "repeat": false,
+                "select": null
+              },
+              "type": "Link"
+            },
+            "label": {
+              "config": {
+                "label": "Label",
+                "placeholder": ""
+              },
+              "type": "Text"
+            }
+          },
+          "label": "Nav Item",
+          "repeat": true
+        },
+        "type": "Group"
+      },
+      "cta_link": {
+        "config": {
+          "allowTargetBlank": true,
+          "allowText": true,
+          "label": "CTA Link",
+          "placeholder": "",
+          "repeat": false,
+          "select": null
+        },
+        "type": "Link"
+      },
+      "cta_label": {
+        "config": {
+          "label": "CTA Label",
+          "placeholder": ""
+        },
+        "type": "Text"
+      },
+      "instagram": {
+        "config": {
+          "allowTargetBlank": true,
+          "allowText": true,
+          "label": "Instagram",
+          "placeholder": "",
+          "repeat": false,
+          "select": null
+        },
+        "type": "Link"
+      },
+      "github": {
+        "config": {
+          "allowTargetBlank": true,
+          "allowText": true,
+          "label": "Github",
+          "placeholder": "",
+          "repeat": false,
+          "select": null
+        },
+        "type": "Link"
+      },
+      "linked_in": {
+        "config": {
+          "allowTargetBlank": true,
+          "allowText": true,
+          "label": "LinkedIn",
+          "placeholder": "",
+          "repeat": false,
+          "select": null
+        },
+        "type": "Link"
+      }
+    },
+    "Meta Data": {
+      "meta_tile": {
+        "config": {
+          "label": "Meta Tile",
+          "placeholder": ""
+        },
+        "type": "Text"
+      },
+      "meta_description": {
+        "config": {
+          "allowTargetBlank": true,
+          "label": "Meta Description",
+          "multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl",
+          "placeholder": ""
+        },
+        "type": "StructuredText"
+      },
+      "og_image": {
+        "config": {
+          "constraint": {},
+          "label": "OG Image",
+          "thumbnails": []
+        },
+        "type": "Image"
+      }
+    }
+  },
+  "label": "Settings",
+  "repeatable": false,
+  "status": true
+}

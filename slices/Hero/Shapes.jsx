@@ -17,7 +17,7 @@ export default function Shapes() {
                 <Suspense fallback={null}>
                     <Geometries />
                     <ContactShadows position={[0, -3.5, 0]} opacity={0.65} scale={40} blur={1} far={10} />
-                    <Environment preset="studio" />
+                    <Environment preset="sunset" />
                 </Suspense>
             </Canvas>
         </div>
@@ -47,6 +47,7 @@ const Geometries = () => {
             r: 0.5,
             geometry: new THREE.TorusGeometry(1, 0.3, 100, 16), //Torus Knot
         },
+        
         {
             position: [1.6, 1.6, -4],
             r: 0.7,
@@ -57,11 +58,10 @@ const Geometries = () => {
     const materials = useMemo(() => [
         new THREE.MeshNormalMaterial(),
         new THREE.MeshStandardMaterial({ color: '#9b59b6', roughness: 0, metalness: 1 }),
-        new THREE.MeshStandardMaterial({ color: '#3498db', roughness: 0.5, metalness: 0.1 }),
-        new THREE.MeshStandardMaterial({ color: '#e74c3c', roughness: 0.75, metalness: 0 }),
-        new THREE.MeshStandardMaterial({ color: '#9b59b6', roughness: 0.5, metalness: 0.5 }),
-        new THREE.MeshStandardMaterial({ color: '#e67e22', roughness: 0.1, metalness: 0 }),
-        new THREE.MeshBasicMaterial({ color: '#8e44ad', roughness: 0.1, metalness: 0  })
+        new THREE.MeshStandardMaterial({ color: '#3498db', roughness: 0.5, metalness: 0.2 }),
+        new THREE.MeshStandardMaterial({ color: '#e74c3c', roughness: 0.75, metalness: 0.4 }),
+        new THREE.MeshStandardMaterial({ color: '#9b59b6', roughness: 0.5, metalness: 0.6 }),
+        new THREE.MeshStandardMaterial({ color: '#e67e22', roughness: 0.1, metalness: 0.2 }),
     ], [])
     return geometries.map(({ position, r, geometry }) => (
         <Geometry
