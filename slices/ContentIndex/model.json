@@ -1,0 +1,60 @@
+{
+  "description": "ContentIndex",
+  "id": "content_index",
+  "name": "ContentIndex",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "...",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "placeholder": ""
+          },
+          "type": "Text"
+        },
+        "content_type": {
+          "config": {
+            "label": "Content type",
+            "options": [
+              "Blog",
+              "Projects"
+            ],
+            "placeholder": ""
+          },
+          "type": "Select"
+        },
+        "description": {
+          "config": {
+            "allowTargetBlank": true,
+            "label": "Description",
+            "multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl",
+            "placeholder": ""
+          },
+          "type": "StructuredText"
+        },
+        "view_more_text": {
+          "config": {
+            "label": "View More text",
+            "placeholder": ""
+          },
+          "type": "Text"
+        },
+        "fallback_item_image": {
+          "config": {
+            "constraint": {},
+            "label": "Fallback_item_image",
+            "thumbnails": []
+          },
+          "type": "Image"
+        }
+      },
+      "version": "initial"
+    }
+  ]
+}
