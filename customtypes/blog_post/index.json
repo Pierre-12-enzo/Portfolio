@@ -9,6 +9,28 @@
         },
         "type": "UID"
       },
+      "title": {
+        "config": {
+          "label": "Title",
+          "placeholder": ""
+        },
+        "type": "Text"
+      },
+      "date": {
+        "config": {
+          "label": "date",
+          "placeholder": ""
+        },
+        "type": "Date"
+      },
+      "hover_image": {
+        "config": {
+          "constraint": {},
+          "label": "Hover_image",
+          "thumbnails": []
+        },
+        "type": "Image"
+      },
       "slices": {
         "config": {
           "choices": {
