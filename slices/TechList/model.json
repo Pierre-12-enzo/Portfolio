@@ -1,0 +1,48 @@
+{
+  "description": "TechList",
+  "id": "tech_list",
+  "name": "TechList",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "...",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "placeholder": ""
+          },
+          "type": "Text"
+        },
+        "stacks": {
+          "config": {
+            "fields": {
+              "tech_name": {
+                "config": {
+                  "label": "TechName",
+                  "placeholder": ""
+                },
+                "type": "Text"
+              },
+              "tech_color": {
+                "config": {
+                  "label": "TechColor",
+                  "placeholder": ""
+                },
+                "type": "Color"
+              }
+            },
+            "label": "Stacks",
+            "repeat": true
+          },
+          "type": "Group"
+        }
+      },
+      "version": "initial"
+    }
+  ]
+}
