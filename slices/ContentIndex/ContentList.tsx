@@ -76,7 +76,7 @@ export default function ContentList({ items, contentType, viewMoreText = "Read m
           opacity: 1,
           y:0,
            duration: 1.3,
-            ease: "elastic.out(1,0.7)",
+            ease: "eastic.out(1, 1.3)",
             stagger: 0.2,
             scrollTrigger: {
               trigger: item,
