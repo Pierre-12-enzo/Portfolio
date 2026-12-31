@@ -1,5 +1,5 @@
 'use client'
-import { FC, useEffect, useRef } from "react";
+import { FC,  useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from '@gsap/react';
 import { Content } from "@prismicio/client";

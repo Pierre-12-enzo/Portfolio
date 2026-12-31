@@ -1,0 +1,14 @@
+.mobileMenu {
+  transform: translate3d(100%, 0, 0);
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mobileMenu[data-open="true"] {
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobileMenu {
+    transition: none;
+  }
+}

@@ -17,7 +17,7 @@ export default function Bounded({
   return (
     <Comp
       ref={ref}
-      className={`px-5 py-8 sm:px-6 sm:py-10 md:px-8 md:py-12 lg:py-16 ${className}`}
+      className={`px-5 py-8 sm:px-6 sm:py-10 md:px-16 md:py-5 lg:py-7 ${className}`}
       {...restProps}
     >
       <div className="mx-auto w-full max-w-7xl">{children}</div>

@@ -1,7 +1,6 @@
 import { createClient } from "@/prismicio";
-import { PrismicNextLink } from "@prismicio/next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import NavBar from "@/components/NavBar";
 
 export default async function Header() {
     const client = createClient();
@@ -12,26 +11,8 @@ export default async function Header() {
     }
 
     return (
-        <header className="top-0 z-50 mx-auto max-w-7xl md:sticky md:top-4">
-            <nav>
-                <ul>
-                    <li>
-                        <Link href="/" aria-label="Home Page">
-                            {settings.data.name}
-                        </Link>
-                    </li>
-                    {settings.data.nav_item.map(({link, label}, index) => (
-                        <li key={index}>
-                            <PrismicNextLink field={link}>
-                                {label}
-                            </PrismicNextLink>
-                        </li>
-                    ))}
-                    
-                        
-    
-                </ul>
-            </nav>
+        <header className="sticky top-0 z-50 mx-auto w-full max-w-7xl lg:top-4">
+            <NavBar settings={settings} />
         </header>
     );
 }

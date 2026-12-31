@@ -16,7 +16,10 @@ export async function generateStaticParams() {
 	const client = createClient();
 	const pages = await client.getAllByType("blog_post");
 
-	return pages.map((page) => ({ uid: page.uid }));
+	const params = pages.map((page) => ({ uid: page.uid }));
+
+	// Next.js 16 Cache Components requires at least one static param for build-time validation
+	return params.length > 0 ? params : [{ uid: "home" }];
 }
 
 async function getPage(uid: string, ref?: string) {
