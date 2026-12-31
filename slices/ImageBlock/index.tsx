@@ -1,6 +1,6 @@
-import { FC } from "react";
-import { Content } from "@prismicio/client";
-import { SliceComponentProps } from "@prismicio/react";
+import type { FC } from "react";
+import { type Content, isFilled } from "@prismicio/client";
+import { PrismicImage, type SliceComponentProps } from "@prismicio/react";
 
 /**
  * Props for `ImageBlock`.
@@ -11,16 +11,16 @@ export type ImageBlockProps = SliceComponentProps<Content.ImageBlockSlice>;
  * Component for "ImageBlock" Slices.
  */
 const ImageBlock: FC<ImageBlockProps> = ({ slice }) => {
+	if (!isFilled.image(slice.primary.image)) return null;
+
 	return (
-		<section
-			data-slice-type={slice.slice_type}
-			data-slice-variation={slice.variation}
-		>
-			Placeholder component for {slice.slice_type} (variation: {slice.variation}) slices.
-			<br />
-			<strong>You can edit this slice directly in your code editor.</strong>
-		</section>
-	)
+		<figure className="not-prose mx-auto w-full">
+			<PrismicImage
+				field={slice.primary.image}
+				className="block h-auto w-full rounded-xl border border-slate-800 object-contain"
+			/>
+		</figure>
+	);
 };
 
-export default ImageBlock
+export default ImageBlock;

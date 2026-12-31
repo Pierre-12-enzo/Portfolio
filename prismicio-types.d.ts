@@ -139,66 +139,6 @@ interface BlogPostDocumentData {
  */
 export type BlogPostDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<BlogPostDocumentData>, "blog_post", Lang>;
 
-type ContentPageDocumentDataSlicesSlice = ContentIndexSlice
-
-/**
- * Content for Content Page documents
- */
-interface ContentPageDocumentData {
-	/**
-	 * Slice Zone field in *Content Page*
-	 *
-	 * - **Field Type**: Slice Zone
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: content_page.slices[]
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/slices
-	 */
-	slices: prismic.SliceZone<ContentPageDocumentDataSlicesSlice>;/**
-	 * Meta Title field in *Content Page*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: A title of the page used for social media and search engines
-	 * - **API ID Path**: content_page.meta_title
-	 * - **Tab**: SEO & Metadata
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	meta_title: prismic.KeyTextField;
-	
-	/**
-	 * Meta Description field in *Content Page*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: A brief summary of the page
-	 * - **API ID Path**: content_page.meta_description
-	 * - **Tab**: SEO & Metadata
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	meta_description: prismic.KeyTextField;
-	
-	/**
-	 * Meta Image field in *Content Page*
-	 *
-	 * - **Field Type**: Image
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: content_page.meta_image
-	 * - **Tab**: SEO & Metadata
-	 * - **Documentation**: https://prismic.io/docs/fields/image
-	 */
-	meta_image: prismic.ImageField<never>;
-}
-
-/**
- * Content Page document from Prismic
- *
- * - **API ID**: `content_page`
- * - **Repeatable**: `true`
- * - **Documentation**: https://prismic.io/docs/content-modeling
- *
- * @typeParam Lang - Language API ID of the document.
- */
-export type ContentPageDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<ContentPageDocumentData>, "content_page", Lang>;
-
 type HomePageDocumentDataSlicesSlice = HeroSlice
 
 /**
@@ -259,7 +199,7 @@ interface HomePageDocumentData {
  */
 export type HomePageDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<HomePageDocumentData>, "home_page", Lang>;
 
-type PageDocumentDataSlicesSlice = BioSlice | TechListSlice
+type PageDocumentDataSlicesSlice = BioSlice | TechListSlice | ContentIndexSlice
 
 /**
  * Content for Page documents
@@ -322,11 +262,11 @@ export type PageDocument<Lang extends string = string> = prismic.PrismicDocument
 type ProjectDocumentDataSlicesSlice = TextBlockSlice | ImageBlockSlice
 
 /**
- * Content for Project documents
+ * Content for Projects documents
  */
 interface ProjectDocumentData {
 	/**
-	 * title field in *Project*
+	 * title field in *Projects*
 	 *
 	 * - **Field Type**: Text
 	 * - **Placeholder**: *None*
@@ -337,7 +277,7 @@ interface ProjectDocumentData {
 	title: prismic.KeyTextField;
 	
 	/**
-	 * date field in *Project*
+	 * date field in *Projects*
 	 *
 	 * - **Field Type**: Date
 	 * - **Placeholder**: *None*
@@ -348,7 +288,7 @@ interface ProjectDocumentData {
 	date: prismic.DateField;
 	
 	/**
-	 * hover_image field in *Project*
+	 * hover_image field in *Projects*
 	 *
 	 * - **Field Type**: Image
 	 * - **Placeholder**: *None*
@@ -359,7 +299,7 @@ interface ProjectDocumentData {
 	hover_image: prismic.ImageField<never>;
 	
 	/**
-	 * Slice Zone field in *Project*
+	 * Slice Zone field in *Projects*
 	 *
 	 * - **Field Type**: Slice Zone
 	 * - **Placeholder**: *None*
@@ -368,7 +308,7 @@ interface ProjectDocumentData {
 	 * - **Documentation**: https://prismic.io/docs/slices
 	 */
 	slices: prismic.SliceZone<ProjectDocumentDataSlicesSlice>;/**
-	 * Meta Title field in *Project*
+	 * Meta Title field in *Projects*
 	 *
 	 * - **Field Type**: Text
 	 * - **Placeholder**: A title of the page used for social media and search engines
@@ -379,7 +319,7 @@ interface ProjectDocumentData {
 	meta_title: prismic.KeyTextField;
 	
 	/**
-	 * Meta Description field in *Project*
+	 * Meta Description field in *Projects*
 	 *
 	 * - **Field Type**: Text
 	 * - **Placeholder**: A brief summary of the page
@@ -390,7 +330,7 @@ interface ProjectDocumentData {
 	meta_description: prismic.KeyTextField;
 	
 	/**
-	 * Meta Image field in *Project*
+	 * Meta Image field in *Projects*
 	 *
 	 * - **Field Type**: Image
 	 * - **Placeholder**: *None*
@@ -402,7 +342,7 @@ interface ProjectDocumentData {
 }
 
 /**
- * Project document from Prismic
+ * Projects document from Prismic
  *
  * - **API ID**: `project`
  * - **Repeatable**: `true`
@@ -561,7 +501,7 @@ interface SettingsDocumentData {
  */
 export type SettingsDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<SettingsDocumentData>, "settings", Lang>;
 
-export type AllDocumentTypes = BlogPostDocument | ContentPageDocument | HomePageDocument | PageDocument | ProjectDocument | SettingsDocument;
+export type AllDocumentTypes = BlogPostDocument | HomePageDocument | PageDocument | ProjectDocument | SettingsDocument;
 
 /**
  * Primary content in *Bio → Default → Primary*
@@ -954,9 +894,6 @@ declare module "@prismicio/client" {
 			BlogPostDocument,
 			BlogPostDocumentData,
 			BlogPostDocumentDataSlicesSlice,
-			ContentPageDocument,
-			ContentPageDocumentData,
-			ContentPageDocumentDataSlicesSlice,
 			HomePageDocument,
 			HomePageDocumentData,
 			HomePageDocumentDataSlicesSlice,

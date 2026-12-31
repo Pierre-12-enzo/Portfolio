@@ -1,15 +1,14 @@
 import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
-import { SliceZone } from "@prismicio/react";
 import { cacheTagPrismicPages, getPreviewRef } from "@prismicio/next";
 import { createClient } from "@/prismicio";
-import { components } from "@/slices";
+import ContentBody from "@/components/ContentBody";
 
 export default async function Page({ params }: PageProps<"/project/[uid]">) {
 	const { uid } = await params;
 	const page = await getPage(uid, await getPreviewRef());
 
-	return <SliceZone slices={page.data.slices} components={components} />;
+	return <ContentBody page={page} />;
 }
 
 export async function generateStaticParams() {

@@ -6,10 +6,6 @@
       "path": "/blog-post/:uid"
     },
     {
-      "type": "content_page",
-      "path": "/content-page/:uid"
-    },
-    {
       "type": "home_page",
       "path": "/"
     },

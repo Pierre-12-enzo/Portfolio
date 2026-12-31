@@ -17,6 +17,9 @@
             },
             "tech_list": {
               "type": "SharedSlice"
+            },
+            "content_index": {
+              "type": "SharedSlice"
             }
           }
         },
