@@ -36,6 +36,9 @@
           "choices": {
             "text_block": {
               "type": "SharedSlice"
+            },
+            "image_block": {
+              "type": "SharedSlice"
             }
           }
         },

@@ -1,0 +1,26 @@
+{
+  "description": "ImageBlock",
+  "id": "image_block",
+  "name": "ImageBlock",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "...",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "image": {
+          "config": {
+            "constraint": {},
+            "label": "image",
+            "thumbnails": []
+          },
+          "type": "Image"
+        }
+      },
+      "version": "initial"
+    }
+  ]
+}
