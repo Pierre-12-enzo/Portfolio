@@ -4,6 +4,15 @@ import { SliceZone } from "@prismicio/react";
 import { cacheTagPrismicPages, getPreviewRef } from "@prismicio/next";
 import { createClient } from "@/prismicio";
 import { components } from "@/slices";
+import type { Metadata, ResolvingMetadata } from "next";
+import { prismicMetadata } from "@/components/prismicMetadata";
+
+export async function generateMetadata(
+	_props: PageProps<"/home-page">,
+	parent: ResolvingMetadata,
+): Promise<Metadata> {
+	return prismicMetadata(await getPage(await getPreviewRef()), parent);
+}
 
 export default async function Page() {
 	const page = await getPage(await getPreviewRef());

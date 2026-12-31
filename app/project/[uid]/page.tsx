@@ -3,6 +3,13 @@ import { notFound } from "next/navigation";
 import { cacheTagPrismicPages, getPreviewRef } from "@prismicio/next";
 import { createClient } from "@/prismicio";
 import ContentBody from "@/components/ContentBody";
+import type { Metadata, ResolvingMetadata } from "next";
+import { prismicMetadata } from "@/components/prismicMetadata";
+
+export async function generateMetadata({ params }: PageProps<"/project/[uid]">, parent: ResolvingMetadata): Promise<Metadata> {
+	const { uid } = await params;
+	return prismicMetadata(await getPage(uid, await getPreviewRef()), parent);
+}
 
 export default async function Page({ params }: PageProps<"/project/[uid]">) {
 	const { uid } = await params;

@@ -1,6 +1,7 @@
 import { PrismicPreview } from "@prismicio/next";
-import { repositoryName } from "@/prismicio";
+import { createClient, repositoryName } from "@/prismicio";
 import type { Metadata } from "next";
+import { asText, isFilled } from "@prismicio/client";
 import { Urbanist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
@@ -8,6 +9,8 @@ import { Suspense } from "react";
 import "primeicons/primeicons.css";
 import Footer from "@/components/Footer";
 import clsx from "clsx";
+import { cacheLife } from "next/cache";
+import { cacheTagPrismicPages } from "@prismicio/next";
 
 const urbanist = Urbanist({
   variable: "--font-urbanist",
@@ -21,10 +24,43 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "Creative Portfolio",
-  description: "A creative portfolio showcasing my work",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getMetadataSettings();
+  const title = settings && isFilled.keyText(settings.data.meta_tile)
+    ? settings.data.meta_tile
+    : "Creative Portfolio";
+  const description = settings && isFilled.richText(settings.data.meta_description)
+    ? asText(settings.data.meta_description)
+    : "A creative portfolio showcasing my work";
+  const image = settings && isFilled.image(settings.data.og_image)
+    ? settings.data.og_image.url
+    : undefined;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      ...(image && { images: [image] }),
+    },
+    twitter: {
+      title,
+      description,
+      ...(image && { card: "summary_large_image", images: [image] }),
+    },
+  };
+}
+
+async function getMetadataSettings() {
+  "use cache";
+  cacheLife("max");
+  const settings = await createClient().getSingle("settings").catch(() => null);
+  if (settings) cacheTagPrismicPages([settings]);
+  return settings;
+}
+
+
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
