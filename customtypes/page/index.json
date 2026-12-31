@@ -20,6 +20,9 @@
             },
             "content_index": {
               "type": "SharedSlice"
+            },
+            "experience": {
+              "type": "SharedSlice"
             }
           }
         },

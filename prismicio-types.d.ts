@@ -199,7 +199,7 @@ interface HomePageDocumentData {
  */
 export type HomePageDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<HomePageDocumentData>, "home_page", Lang>;
 
-type PageDocumentDataSlicesSlice = BioSlice | TechListSlice | ContentIndexSlice
+type PageDocumentDataSlicesSlice = BioSlice | TechListSlice | ContentIndexSlice | ExperienceSlice
 
 /**
  * Content for Page documents
