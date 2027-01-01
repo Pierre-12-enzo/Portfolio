@@ -5,13 +5,18 @@ import { createClient } from "@/prismicio";
 import ContentBody from "@/components/ContentBody";
 import type { Metadata, ResolvingMetadata } from "next";
 import { prismicMetadata } from "@/components/prismicMetadata";
+import { Suspense } from "react";
 
 export async function generateMetadata({ params }: PageProps<"/blog-post/[uid]">, parent: ResolvingMetadata): Promise<Metadata> {
 	const { uid } = await params;
 	return prismicMetadata(await getPage(uid, await getPreviewRef()), parent);
 }
 
-export default async function Page({ params }: PageProps<"/blog-post/[uid]">) {
+export default function Page({ params }: PageProps<"/blog-post/[uid]">) {
+	return <Suspense fallback={<div>Loading…</div>}><PageContent params={params} /></Suspense>;
+}
+
+async function PageContent({ params }: { params: Promise<{ uid: string }> }) {
 	const { uid } = await params;
 	const page = await getPage(uid, await getPreviewRef());
 
@@ -19,16 +24,6 @@ export default async function Page({ params }: PageProps<"/blog-post/[uid]">) {
 	return (
 		<ContentBody  page={page}/>
 	);
-}
-
-export async function generateStaticParams() {
-	const client = createClient();
-	const pages = await client.getAllByType("blog_post");
-
-	const params = pages.map((page) => ({ uid: page.uid }));
-
-	// Next.js 16 Cache Components requires at least one static param for build-time validation
-	return params.length > 0 ? params : [{ uid: "home" }];
 }
 
 async function getPage(uid: string, ref?: string) {
