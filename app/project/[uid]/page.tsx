@@ -5,27 +5,26 @@ import { createClient } from "@/prismicio";
 import ContentBody from "@/components/ContentBody";
 import type { Metadata, ResolvingMetadata } from "next";
 import { prismicMetadata } from "@/components/prismicMetadata";
+import { Suspense } from "react";
 
 export async function generateMetadata({ params }: PageProps<"/project/[uid]">, parent: ResolvingMetadata): Promise<Metadata> {
 	const { uid } = await params;
 	return prismicMetadata(await getPage(uid, await getPreviewRef()), parent);
 }
 
-export default async function Page({ params }: PageProps<"/project/[uid]">) {
+export default function Page({ params }: PageProps<"/project/[uid]">) {
+	return (
+		<Suspense fallback={<div>Loading…</div>}>
+			<PageContent params={params} />
+		</Suspense>
+	);
+}
+
+async function PageContent({ params }: Pick<PageProps<"/project/[uid]">, "params">) {
 	const { uid } = await params;
 	const page = await getPage(uid, await getPreviewRef());
 
 	return <ContentBody page={page} />;
-}
-
-export async function generateStaticParams() {
-	const client = createClient();
-	const pages = await client.getAllByType("project");
-
-	// Next.js needs at least one page to build.
-	if (pages.length === 0) return [{ uid: "__placeholder__" }];
-
-	return pages.map((page) => ({ uid: page.uid }));
 }
 
 async function getPage(uid: string, ref?: string) {

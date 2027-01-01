@@ -27,17 +27,6 @@ async function PageContent({ params }: { params: Promise<{ uid: string }> }) {
     return <SliceZone slices={page.data.slices} components={components} />;
 }
 
-export async function generateStaticParams() {
-    const client = createClient();
-    const pages = await client.getAllByType("page");
-
-    if (pages.length === 0) {
-        return [{ uid: "__placeholder__" }];
-    }
-
-    return pages.map((page) => ({ uid: page.uid }));
-}
-
 async function getPage(uid: string, ref?: string) {
     "use cache";
     cacheLife("max");
